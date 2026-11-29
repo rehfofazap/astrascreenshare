@@ -1133,6 +1133,13 @@ $("form-relato").addEventListener("submit", (ev) => {
            onde: celular ? "celular" : programa ? "pc" : "site" });
   $("relato-enviar").disabled = true;
   $("relato-msg").textContent = "Enviando...";
+  // 3.0.28: nunca fica em "Enviando..." para sempre (sem resposta em 12 s, libera o botão e avisa)
+  clearTimeout(estado.relatoEspera);
+  estado.relatoEspera = setTimeout(() => {
+    if (!$("relato-enviar").disabled) return;
+    $("relato-enviar").disabled = false;
+    $("relato-msg").textContent = "O servidor não respondeu. Confira a conexão e tente de novo.";
+  }, 12000);
 });
 
 // ---------- novidades (patch notes) ----------
@@ -5791,9 +5798,13 @@ if (estado.nome) conectar();
 
 // Resposta da VPS ao "Fale com o dono" e novidades publicadas (o resto está perto do "livre").
 TRATAR.relato = (m) => {
+  clearTimeout(estado.relatoEspera);
   $("relato-enviar").disabled = false;
   if (m.erro) { $("relato-msg").textContent = m.erro; return; }
   $("relato-texto").value = "";
+  // 3.0.28: o formulário fica dentro das Configurações (config.js), então fechar a janela antiga não
+  // mudava nada na tela e o aviso ficava em "Enviando..." para sempre. Agora mostra que foi.
+  $("relato-msg").textContent = "Enviado! O dono do Astra vai ler. Valeu!";
   fecharRelato();
   aviso({ titulo: "Obrigado!", texto: "Sua mensagem foi para o dono do Astra.", tempo: 4000 });
 };

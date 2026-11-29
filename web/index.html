@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="astra-v4.css?v=5">
   <link rel="stylesheet" href="abertura.css?v=1">
   <link rel="stylesheet" href="astra-v5.css?v=29">
+<link rel="stylesheet" href="astra-v6.css?v=10">
   <link rel="stylesheet" href="rehbet-barra.css?v=3">
   <link rel="stylesheet" href="atualizar.css?v=1">
 <link rel="stylesheet" href="amigos.css?v=5">
@@ -29,10 +30,10 @@
   <link rel="preload" href="abertura.js?v=5" as="script">
   <link rel="preload" href="celular.js" as="script">
   <link rel="preload" href="desktop.js" as="script">
-  <link rel="preload" href="app.js?v=42" as="script">
+  <link rel="preload" href="app.js?v=43" as="script">
   <link rel="preload" href="inicio.js?v=5" as="script">
   <link rel="preload" href="aposta.js" as="script">
-  <link rel="preload" href="correio.js?v=2" as="script">
+  <link rel="preload" href="correio.js?v=3" as="script">
   <link rel="preload" href="privado.js?v=4" as="script">
   <link rel="preload" href="papel.js" as="script">
   <link rel="preload" href="trava.js" as="script">
@@ -42,13 +43,14 @@
   <link rel="preload" href="v5.js?v=12" as="script">
   <script src="pre.js?v=8"></script>
 <link rel="stylesheet" href="discord-barra.css?v=1">
+<link rel="stylesheet" href="novidades.css?v=1">
 </head>
 <body>
 
 <!-- Tela de carregamento: a barra segue as etapas reais (arquivos, identidade, conexão, conta, dados)
      e só some quando a Astra está pronta. Números de usuários vêm do servidor (/estatisticas). -->
 <!-- data-scripts = quantos <script src> vêm DEPOIS do abertura.js no fim da página (a barra conta um por um) -->
-<div id="abertura" class="abertura carregando" role="status" aria-live="polite" aria-busy="true" data-scripts="22">
+<div id="abertura" class="abertura carregando" role="status" aria-live="polite" aria-busy="true" data-scripts="24">
   <div class="ab-fundo" aria-hidden="true"><img id="ab-fundo-img" src="astra-inicio.webp?v=2" alt="" decoding="async"></div>
   <svg class="ab-luzes" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
     <defs>
@@ -287,12 +289,13 @@
       </button>
       <span id="ponto-conexao" class="ponto"></span>
       <b id="txt-titulo">Início</b>
-      <button id="bt-correio" class="bt-correio" type="button" title="Caixa de correio" aria-label="Caixa de correio" hidden>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V7H4Zm16 2.8-7.5 4.7a1 1 0 0 1-1 0L4 9.8V17h16V9.8Z"/></svg>
+      <button id="bt-correio" class="bt-correio bt-novidades" type="button" title="Novidades do Astra (o que mudou em cada atualização)" aria-label="Novidades do Astra" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+        <span class="bt-novidades-txt">Novidades</span>
         <span id="correio-ponto" class="correio-ponto" hidden></span>
       </button>
       <div id="correio-caixa" class="correio-caixa" hidden>
-        <span class="correio-rotulo">Caixa de correio</span>
+        <span class="correio-rotulo">Novidades do Astra</span>
         <div id="cx-lista" class="cx-lista"></div>
         <div id="cx-sep" class="cx-sep" hidden></div>
         <div id="cx-pergunta" class="cx-item cx-pergunta fechada" hidden>
@@ -327,7 +330,7 @@
     <!-- Início (v5): faixa com a Astra, salas ativas e a comunidade. Criar sala abre uma janelinha. -->
     <section id="inicio" class="inicio inicio-v5">
       <div class="v5-hero">
-        <img class="v5-hero-foto" src="astra-banner-foto.webp?v=2" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
+        <img class="v5-hero-foto" src="astra-inicio-neve.webp?v=1" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
         <svg class="v5-folhas" viewBox="0 0 600 400" aria-hidden="true"><defs><path id="v5-folha" d="M0 0C14-13 40-15 58 0 40 15 14 13 0 0Z"/></defs><g fill="#f4f4f5"><g transform="translate(40 60) rotate(-28)"><use class="f1" href="#v5-folha"/></g><g transform="translate(530 230) rotate(-38) scale(.85)"><use class="f2" href="#v5-folha"/></g><g transform="translate(330 330) rotate(-12) scale(.5)"><use class="f3" href="#v5-folha"/></g></g></svg>
         <div class="v5-hero-txt">
           <span class="v5-ola" id="iv-ola">Olá!</span>
@@ -706,6 +709,7 @@
           <p class="sub">Conversas criptografadas entre os aparelhos: o servidor só repassa. Elas ficam salvas neste aparelho. A trava de tela com PIN e o botão CL ficam dentro da janela do privado.</p>
           <div class="config-linha"><div><b>Abrir as conversas</b><small id="cfg-pv-txt">Nenhuma mensagem nova.</small></div><button class="bt primario" type="button" data-abrir="bt-privado">Abrir</button></div>
           <label class="config-linha"><div><b>Só amigos me mandam mensagem</b><small>Quem não é seu amigo não consegue te mandar mensagem privada.</small></div><input id="cfg-pv-amigos" type="checkbox" class="chave"></label>
+          <label class="config-linha"><div><b>Amigos entram na minha sala sem pedir</b><small>Seus amigos entram direto na sala que você criou, sem pedido nem senha. Quem você tirou da sala continua tendo que pedir.</small></div><input id="cfg-sala-amigos" type="checkbox" class="chave"></label>
           <div class="config-linha"><div><b>Amigos e bloqueados</b><small>Adicionar, excluir, aceitar pedidos e desbloquear.</small></div><button class="bt secundario" type="button" data-abrir="trilho-amigos">Abrir</button></div>
           <hr>
           <h3>Privacidade</h3>
@@ -1212,14 +1216,14 @@
 <script src="abertura.js?v=5"></script>
 <script src="celular.js"></script>
 <script src="desktop.js"></script>
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
 <script src="voz.js?v=12"></script>
 <script src="inicio.js?v=5"></script>
 <script src="aposta.js"></script>
-<script src="correio.js?v=2"></script>
+<script src="correio.js?v=3"></script>
 <script src="privado.js?v=4"></script>
 <script src="grupos.js?v=3"></script>
-<script src="amigos.js?v=7"></script>
+<script src="amigos.js?v=8"></script>
 <script src="papel.js"></script>
 <script src="trava.js"></script>
 <script src="config.js?v=4"></script>
@@ -1229,6 +1233,8 @@
 <script src="nav.js?v=11"></script>
 <script src="jam.js?v=6"></script>
 <script src="v5.js?v=12"></script>
+<script src="anime.min.js?v=1"></script>
+<script src="v6-anim.js?v=6"></script>
   <script src="atualizar.js?v=1"></script>
   <script src="idioma.js?v=5"></script>
   <script src="recuperar.js?v=3"></script>

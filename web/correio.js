@@ -27,8 +27,10 @@
   }
 
   function pintarPonto() {
-    const falta = naoLidas().length > 0 || (atual && !atual.minha);
+    // 3.0.28: em vez da bolinha, o número do que falta ler (novidades + pergunta sem resposta)
+    const falta = naoLidas().length + (atual && !atual.minha ? 1 : 0);
     $("correio-ponto").hidden = !falta;
+    $("correio-ponto").textContent = falta > 9 ? "9+" : String(falta || "");
     bt.hidden = !atual && !novidades.length;
     if (bt.hidden) caixa.hidden = true;
   }
@@ -94,12 +96,26 @@
     if (novo) { bt.classList.remove("chegou"); void bt.offsetWidth; bt.classList.add("chegou"); }
   }
 
+  // 3.0.28: novidade que a pessoa ainda não leu abre sozinha UMA vez (muita gente não achava o envelope)
+  function abrirSozinha() {
+    const nova = naoLidas().slice(-1)[0];
+    if (!nova || ler("astra.novidadeAberta") === nova.id) return;
+    setTimeout(() => {
+      if (!caixa.hidden || bt.hidden || document.hidden) return;
+      // não atrapalha janela aberta (as janelas ficam no HTML escondidas; vale só a que aparece na tela)
+      if ([...document.querySelectorAll(".modal, [role=dialog]")].some((e) => !e.hidden && e.getClientRects().length)) return;
+      guardar("astra.novidadeAberta", nova.id);
+      bt.click();
+    }, 2500);
+  }
+
   window.correioNovidades = (itens) => {
     const antes = naoLidas().length;
     novidades = (itens || []).filter((n) => n && n.id);
     desenharNovidades();
     pintarPonto();
     if (naoLidas().length > antes) { bt.classList.remove("chegou"); void bt.offsetWidth; bt.classList.add("chegou"); }
+    abrirSozinha();
   };
 
   bt.addEventListener("click", (ev) => {

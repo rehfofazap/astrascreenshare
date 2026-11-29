@@ -1,0 +1,136 @@
+/* Astra v6 (2026-11-28): usa a largura toda, alinha tÃ­tulos e listas, cartÃµes com profundidade e luz.
+   Fica por cima do astra-v5.css; tirar este arquivo volta tudo como era. */
+
+/* ---------- largura: pÃ¡ginas usam o espaÃ§o e tÃ­tulo e lista ficam alinhados ---------- */
+.inicio-v5 > *, #pg-salas > *, #pg-jogos > *, #pg-musica > * {
+  width: min(1480px, 100% - 64px) !important; max-width: none !important;
+  margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+}
+@media (max-width: 760px) { .inicio-v5 > *, #pg-salas > *, #pg-jogos > *, #pg-musica > * { width: calc(100% - 24px) !important; } }
+.v5-hero { min-height: clamp(260px, 34vh, 420px); }
+.v5-hero-txt { max-width: 680px !important; }
+
+/* listas em grade que se adapta Ã  tela */
+.v5-cards, .jogos-lista { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; gap: 14px !important; }
+.musica-grade { display: grid !important; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.3fr) !important; gap: 16px !important; }
+@media (max-width: 980px) { .musica-grade { grid-template-columns: 1fr !important; } }
+
+/* cabeÃ§alho das pÃ¡ginas maior, com um traÃ§o de luz */
+.pagina-cab h1, .pagina-cab h2 { font-size: clamp(26px, 2.2vw, 34px) !important; letter-spacing: -.6px; }
+.pagina-cab { position: relative; padding-bottom: 14px; margin-bottom: 18px !important; }
+.pagina-cab::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .7), transparent);
+}
+
+/* ---------- fundo: luzes bem suaves que se movem devagar ---------- */
+#principal, main, .conteudo { position: relative; }
+body::before {
+  content: ""; position: fixed; inset: -15%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 22% 12%, rgba(255, 255, 255, .045), transparent 70%),
+    radial-gradient(30% 28% at 80% 70%, rgba(255, 255, 255, .03), transparent 70%);
+  animation: v6-aurora 28s ease-in-out infinite alternate;
+}
+@keyframes v6-aurora { to { transform: translate(3%, -2%) scale(1.06); } }
+
+/* ---------- cartÃµes: profundidade, borda que acende e luz que segue o mouse ---------- */
+.v5-card, .jogo-cartao, .cartao, .v5-bloco, .v5-comunidade, .aposta-card, .musica-cartao {
+  position: relative; transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .3s, box-shadow .3s !important;
+}
+.v5-card:hover, .jogo-cartao:hover, .aposta-card:hover, .musica-cartao:hover {
+  border-color: rgba(255, 255, 255, .2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 24px 60px -30px rgba(0, 0, 0, .95), 0 0 40px -18px rgba(255, 255, 255, .16) !important;
+}
+.v6-luz { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 0; }
+
+/* estado vazio mais caprichado */
+.v5-card-vazio { border: 0 !important; background: none !important; box-shadow: none !important; }
+
+/* ---------- botÃµes ---------- */
+button, .bt { transition: transform .15s, box-shadow .3s, background .2s, border-color .2s; }
+.v5-hero button:hover, .pagina-cab button:hover, .v5-card-bt:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 10px 26px -10px rgba(255, 255, 255, .3); }
+
+/* ---------- trilho (menu da esquerda): pÃ­lula que desliza atÃ© o item ativo ---------- */
+.trilho-itens { position: relative; }
+.v6-pilula {
+  position: absolute; left: 50%; width: 38px; height: 38px; margin-left: -19px; border-radius: 12px; pointer-events: none; z-index: 0;
+  background: rgba(255, 255, 255, .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); opacity: 0;
+}
+.trilho-itens > * { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* ---------- herÃ³i de vidro: foto no fundo todo, texto num painel translÃºcido ---------- */
+.v5-hero { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255, 255, 255, .1) !important;
+  background: #0c0c0e !important; box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08) !important; }
+.v5-hero::before { background: linear-gradient(90deg, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .15) 55%, transparent 100%) !important; clip-path: none !important; z-index: 1 !important; }
+.v5-hero-foto { top: 0 !important; bottom: 0 !important; right: 0 !important; left: auto !important; width: 58% !important; height: 100% !important;
+  object-fit: cover !important; object-position: 50% 28% !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%) !important; mask-image: linear-gradient(90deg, transparent, #000 35%) !important;
+  opacity: 1 !important; z-index: 0 !important; transform: scale(1.04); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.v5-hero:hover .v5-hero-foto { transform: scale(1.07); }
+.v5-hero-txt { z-index: 2; margin: 22px !important; padding: 26px 28px !important; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)) !important;
+  border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 20px 50px -25px rgba(0, 0, 0, .8); }
+.v5-hero .v5-selo { background: rgba(255, 255, 255, .07) !important; border-color: rgba(255, 255, 255, .16) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v6-brilho { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .4s; }
+.v5-hero:hover .v6-brilho { opacity: 1; }
+.v5-hero-txt h1 .v6-l { display: inline-block; white-space: pre; }
+
+.v6-fundo-foto { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; z-index: 0; pointer-events: none;
+  filter: blur(40px) brightness(.55) saturate(1.2); opacity: .9; }
+/* neve caindo bem devagar no cartão do topo (combina com a foto) */
+.v6-neve { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.v6-neve i { position: absolute; top: -10px; width: var(--t); height: var(--t); border-radius: 50%; background: #fff; opacity: var(--o);
+  filter: blur(var(--b)); animation: v6-cai var(--d) linear var(--a) infinite; }
+@keyframes v6-cai { to { transform: translate(var(--x), 460px); } }
+.v5-hero-txt h1 { color: #fff !important; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.v5-hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .07) 50%, transparent 60%) no-repeat; background-size: 250% 100%;
+  animation: v6-reflexo 7s ease-in-out 1.5s infinite; }
+@keyframes v6-reflexo { 0%, 70% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { .v6-neve, .v5-hero::after { display: none; } }
+/* ---------- carteira: dica de vidro com barras arredondadas ---------- */
+.carteira-dica { min-width: 300px !important; padding: 16px 16px 14px !important; border-radius: 16px !important;
+  background: linear-gradient(160deg, rgba(36, 36, 40, .92), rgba(18, 18, 20, .94)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 60px -20px rgba(0, 0, 0, .9) !important;
+  font-size: 11px !important; letter-spacing: .6px; text-transform: uppercase; color: rgba(255, 255, 255, .5) !important; }
+#carteira-grande { display: block; margin: 4px 0 2px; font-size: 22px !important; letter-spacing: -.4px; text-transform: none; color: #fff !important;
+  background: linear-gradient(90deg, #fff, #f3d58a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.carteira-missoes { display: flex !important; flex-direction: column; gap: 8px; margin-top: 12px !important; padding-top: 12px !important; border-top: 1px solid rgba(255, 255, 255, .07) !important; }
+.carteira-missoes[hidden] { display: none !important; }
+.cm-titulo { font-size: 10.5px !important; color: rgba(255, 255, 255, .45) !important; }
+.cm-linha { display: grid !important; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 9px 10px !important;
+  border-radius: 11px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .05);
+  text-transform: none; letter-spacing: 0; font-size: 12.5px !important; color: #ececef !important; }
+.cm-linha small { font-size: 11px !important; color: #f3d58a !important; font-variant-numeric: tabular-nums; }
+.cm-barra { grid-column: 1 / -1; display: block !important; height: 5px !important; border-radius: 99px !important; overflow: hidden; background: rgba(255, 255, 255, .07) !important; border: 0 !important; }
+.cm-barra i { display: block; height: 100%; border-radius: 99px; min-width: 5px; background: linear-gradient(90deg, #c9a24a, #f3d58a) !important; box-shadow: 0 0 10px rgba(243, 213, 138, .5); }
+.cm-linha.feita { opacity: .6; }
+.cm-linha.feita .cm-barra i { background: linear-gradient(90deg, #3fae6a, #7be0a0) !important; }
+.cm-todas { font-size: 11px !important; text-transform: none; letter-spacing: 0; color: rgba(255, 255, 255, .55) !important; text-align: center; padding-top: 2px; }
+
+/* ---------- cartão do topo: borda e profundidade mais caprichadas ---------- */
+.v5-hero { border-radius: 24px !important; }
+.v5-hero-txt { border-radius: 18px !important; }
+.v5-hero-txt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, .04) 40%, rgba(255, 255, 255, .12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* ---------- topo e lista de online ---------- */
+.bt-carteira, #bt-baixar, .topo .bt { border-radius: 10px !important; }
+/* lote 3: cursor da digitação, foco brilhante nos campos, pulso de quem está online, entrada das dicas */
+.v6-digitando::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #fff; animation: v6-pisca .8s steps(1) infinite; }
+@keyframes v6-pisca { 50% { opacity: 0; } }
+input:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, .08), 0 0 24px -6px rgba(255, 255, 255, .25) !important; transition: box-shadow .3s; }
+.online-ponto, [class*=status-on], .disponivel::after { animation: v6-online 2.4s ease-out infinite; }
+@keyframes v6-online { 0% { box-shadow: 0 0 0 0 rgba(63, 174, 106, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(63, 174, 106, 0); } }
+.carteira-dica, [role=tooltip] { transform-origin: top center; }
+#bt-carteira:hover .carteira-dica { animation: v6-dica .32s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes v6-dica { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+.trilho-bt { transition: background .25s, transform .2s !important; }
+.trilho-bt:hover { transform: translateX(2px); }

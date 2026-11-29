@@ -6,7 +6,7 @@
 // ganha a aba "Banidos".
 (() => {
   "use strict";
-  const A = { amigos: [], recebidos: [], enviados: [], bloqueados: [], banidos: [], pvAmigos: false, aba: "amigos", pedido: false };
+  const A = { amigos: [], recebidos: [], enviados: [], bloqueados: [], banidos: [], pvAmigos: false, salaAmigos: false, aba: "amigos", pedido: false };
   const painel = $("amigos"), bt = $("trilho-amigos"), contador = $("trilho-am");
   if (!painel || !bt) return;
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -23,6 +23,7 @@
       <header class="gr-lado-cab"><b>Amigos</b></header>
       <div class="gr-lista am-abas" role="tablist"></div>
       <label class="am-pref"><input type="checkbox" class="am-pv-amigos"> <span>Só amigos me mandam mensagem privada</span></label>
+      <label class="am-pref"><input type="checkbox" class="am-sala-amigos"> <span>Amigos entram na minha sala sem pedir</span></label>
     </aside>
     <section class="gr-conversa">
       <header class="gr-topo"></header>
@@ -30,7 +31,7 @@
       <div class="gr-msgs am-corpo" aria-live="polite"></div>
     </section>`;
   const abas = painel.querySelector(".am-abas"), topo = painel.querySelector(".gr-topo"), corpo = painel.querySelector(".am-corpo"),
-    form = painel.querySelector(".am-add"), campo = painel.querySelector(".am-add-nick"), pref = painel.querySelector(".am-pv-amigos");
+    form = painel.querySelector(".am-add"), campo = painel.querySelector(".am-add-nick"), pref = painel.querySelector(".am-pv-amigos"), prefSala = painel.querySelector(".am-sala-amigos");
 
   // ---------- abrir / fechar ----------
   function abrirPainel(aba) {
@@ -98,6 +99,7 @@
     contar();
     desenharAbas();
     pref.checked = !!A.pvAmigos;
+    prefSala.checked = !!A.salaAmigos;
     topo.innerHTML = "";
     const titulos = { amigos: "Seus amigos", pedidos: "Pedidos de amizade", bloqueados: "Pessoas bloqueadas", banidos: "Banidos do Astra (equipe)" };
     const fechar = el("button", "gr-bt"); fechar.type = "button"; fechar.title = "Fechar"; fechar.setAttribute("aria-label", "Fechar"); fechar.innerHTML = SVG_X;
@@ -160,6 +162,7 @@
     campo.value = "";
   });
   pref.addEventListener("change", () => enviar({ t: "am-pref", pvAmigos: pref.checked }));
+  prefSala.addEventListener("change", () => enviar({ t: "am-pref", salaAmigos: prefSala.checked, pvAmigos: !!A.pvAmigos }));
   // Configurações > Minha conta: nome de exibição (pode repetir; vazio = aparece o nome de usuário)
   const fx = $("cfg-exibicao"), fxIn = $("cfg-exibicao-in");
   if (fx && fxIn) {
@@ -177,7 +180,7 @@
   };
 
   // Configurações > Mensagens privadas: a mesma opção, e "Esconder meu IP em todas as salas"
-  const cfgPv = $("cfg-pv-amigos"), cfgIp = $("cfg-ip-sempre"), cfgDireto = $("cfg-direto");
+  const cfgPv = $("cfg-pv-amigos"), cfgSalaAm = $("cfg-sala-amigos"), cfgIp = $("cfg-ip-sempre"), cfgDireto = $("cfg-direto");
   // 2.7.38: conexão direta (menos ping, mostra o IP); não combina com "Esconder meu IP em todas as salas"
   if (cfgDireto) {
     cfgDireto.checked = ler("astra.direto") === "1";
@@ -189,6 +192,7 @@
     });
   }
   if (cfgPv) cfgPv.addEventListener("change", () => enviar({ t: "am-pref", pvAmigos: cfgPv.checked }));
+  if (cfgSalaAm) cfgSalaAm.addEventListener("change", () => enviar({ t: "am-pref", salaAmigos: cfgSalaAm.checked, pvAmigos: !!A.pvAmigos }));
   if (cfgIp) {
     cfgIp.checked = ler("astra.ipSempre") === "1";
     cfgIp.addEventListener("change", () => {
@@ -281,6 +285,8 @@
     for (const k of ["amigos", "recebidos", "enviados", "bloqueados"]) A[k] = Array.isArray(m[k]) ? m[k] : [];
     A.pvAmigos = !!m.pvAmigos;
     if (cfgPv) cfgPv.checked = A.pvAmigos;
+    A.salaAmigos = !!m.salaAmigos;
+    if (cfgSalaAm) cfgSalaAm.checked = A.salaAmigos;
     A.pedido = true;
     if (!painel.hidden) desenhar(); else contar();
   };
